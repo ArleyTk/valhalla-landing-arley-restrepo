@@ -1,22 +1,22 @@
-/* ---------- Tokens ---------- */
+/* ===== Variables ===== */
 :root {
-    --color-bg: #0D121C;
-    --color-surface: #1C2333;
-    --color-footer: #1E293B;
-    --color-accent: #D6F98A;
-    --color-text: #FFFFFF;
-    --color-muted: #8A93A6;
-    --color-on-accent: #0D121C;
-    --color-error: #FF6B6B;
+    --color-bg: #0F1419;
+    --color-surface: #1A222E;
+    --color-footer: #141B25;
+    --color-accent: #7CF0C8;
+    --color-text: #F4F6F8;
+    --color-muted: #94A0B2;
+    --color-on-accent: #0F1419;
+    --color-error: #FF7A6B;
 
     --radius-pill: 999px;
-    --radius-card: 24px;
+    --radius-card: 18px;
 
-    --font-main: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --space-section: 4rem;
+    --font-main: "Inter", "Segoe UI", system-ui, sans-serif;
+    --space-section: 3.5rem;
 }
 
-/* ---------- Base ---------- */
+/* ===== Reset básico ===== */
 *,
 *::before,
 *::after {
@@ -26,8 +26,7 @@
 body {
     margin: 0;
     font-family: var(--font-main);
-    font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--color-text);
     background: var(--color-bg);
 }
@@ -53,22 +52,34 @@ blockquote {
     margin: 0;
 }
 
+/* Bootstrap mete line-height 1.2 en los h, aquí lo dejo heredar */
+h1,
+h2,
+h3 {
+    line-height: inherit;
+}
+
 a {
     color: inherit;
     text-decoration: none;
 }
 
-/* Foco visible para navegar con teclado (requisito de accesibilidad) */
-:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 3px;
+/* Bootstrap activa smooth scroll, lo apago */
+:root {
+    scroll-behavior: auto;
 }
 
-/* ---------- Utilidades ---------- */
-.container {
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* ===== Cosas que se repiten ===== */
+.page-container {
     width: 100%;
-    max-width: 1120px;
-    margin-inline: auto;
+    max-width: 1100px;
+    justify-content: center;
+    margin-left: 450px;
     padding-inline: 1.25rem;
 }
 
@@ -86,65 +97,70 @@ a {
 
 .tag {
     display: inline-block;
-    margin-bottom: 1rem;
-    padding: 0.25rem 0.875rem;
-    font-size: 0.75rem;
-    font-weight: 500;
+    margin-bottom: .9rem;
+    padding: .3rem .85rem;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .03em;
     color: var(--color-accent);
     background: var(--color-surface);
+    border: 1px solid rgba(124, 240, 200, .25);
     border-radius: var(--radius-pill);
 }
 
 .section-title {
-    font-size: 1.75rem;
-    font-weight: 600;
+    font-size: 1.7rem;
+    font-weight: 700;
     line-height: 1.25;
-    margin-bottom: 1rem;
+    margin-bottom: .9rem;
 }
 
 .section-text {
     color: var(--color-muted);
-    font-size: 0.9375rem;
+    font-size: .95rem;
 }
 
-.btn-primary {
+.cta-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
+    gap: .5rem;
+    padding: .75rem 1.6rem;
     font-family: inherit;
-    font-size: 0.9375rem;
+    font-size: .95rem;
     font-weight: 600;
+    line-height: normal;
     color: var(--color-on-accent);
     background: var(--color-accent);
     border: 2px solid var(--color-accent);
     border-radius: var(--radius-pill);
     cursor: pointer;
+    transition: background .2s, color .2s;
 }
 
-.btn-primary:hover {
+.cta-button:hover {
     background: transparent;
     color: var(--color-accent);
 }
 
-/* ---------- Header y menú móvil (sin JS) ---------- */
+/* ===== Header + menú móvil (solo CSS) ===== */
 .header-inner {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 4.5rem;
+    min-height: 4.25rem;
 }
 
 .brand {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
 }
 
 .menu-toggle {
     position: absolute;
-    top: 1.25rem;
+    top: 1.1rem;
     right: 1.25rem;
     width: 2.5rem;
     height: 2.5rem;
@@ -159,7 +175,7 @@ a {
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1px solid var(--color-surface);
+    border: 1px solid var(--color-muted);
     border-radius: var(--radius-pill);
 }
 
@@ -193,12 +209,8 @@ a {
 }
 
 .menu-toggle:focus-visible+.menu-button {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 3px;
-}
-
-main {
-    background: radial-gradient(ellipse at right, rgba(188, 240, 75, 0.1), transparent 60%);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
 }
 
 .main-nav {
@@ -219,13 +231,13 @@ main {
 .nav-list {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: .2rem;
 }
 
 .nav-list a {
     display: block;
-    padding: 0.75rem 0;
-    font-size: 0.9375rem;
+    padding: .7rem 0;
+    font-size: .95rem;
     color: var(--color-text);
 }
 
@@ -233,19 +245,19 @@ main {
     color: var(--color-accent);
 }
 
-/* ---------- Hero ---------- */
+/* ===== Hero ===== */
 .hero {
-    padding-block: 4rem var(--space-section);
+    padding-block: 3.5rem var(--space-section);
     text-align: center;
-    background: radial-gradient(ellipse at top, rgba(193, 237, 97, 0.1), transparent 60%);
-
+    background: radial-gradient(circle at 50% 0%, rgba(124, 240, 200, .12), transparent 55%);
 }
 
 .hero-title {
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.15;
-    max-width: 18ch;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    max-width: 17ch;
     margin-inline: auto;
 }
 
@@ -254,25 +266,24 @@ main {
 }
 
 .hero-text {
-    max-width: 52ch;
-    margin: 1.5rem auto 2rem;
+    max-width: 50ch;
+    margin: 1.4rem auto 2rem;
     color: var(--color-muted);
-    font-size: 0.9375rem;
-
+    font-size: .95rem;
 }
 
-/* ---------- Formularios ---------- */
+/* ===== Formularios ===== */
 .signup-form {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: .25rem;
     width: 100%;
-    max-width: 28rem;
+    max-width: 27rem;
     margin-inline: auto;
-    padding: 0.25rem;
+    padding: .3rem;
     border: 1px solid var(--color-muted);
     border-radius: var(--radius-pill);
-    background: var(--color-bg);
+    background: var(--color-surface);
 }
 
 .signup-form:focus-within {
@@ -286,9 +297,10 @@ main {
 .signup-input {
     flex: 1;
     min-width: 0;
-    padding: 0.625rem 1rem;
+    padding: .6rem 1rem;
     font-family: inherit;
-    font-size: 0.875rem;
+    font-size: .9rem;
+    line-height: normal;
     color: var(--color-text);
     background: transparent;
     border: 0;
@@ -303,31 +315,31 @@ main {
     outline: none;
 }
 
-.signup-form .btn-primary {
-    padding: 0.625rem 1.125rem;
-    font-size: 0.875rem;
+.signup-form .cta-button {
+    padding: .6rem 1.1rem;
+    font-size: .875rem;
     white-space: nowrap;
 }
 
-/* ---------- Nosotros ---------- */
+/* ===== Nosotros ===== */
 .about {
     display: grid;
     gap: 2rem;
     padding-block: var(--space-section);
 }
 
-.about-content .btn-primary {
+.about-content .cta-button {
     margin-top: 1.5rem;
 }
 
 .about-figure img {
     width: 100%;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--radius-card);
 }
 
-/* ---------- Servicios ---------- */
+/* ===== Servicios ===== */
 .services {
     display: grid;
     gap: 2rem;
@@ -336,7 +348,7 @@ main {
 
 .services-list {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.4rem;
 }
 
 .service-item {
@@ -349,25 +361,25 @@ main {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.6rem;
+    height: 2.6rem;
     color: var(--color-on-accent);
     background: var(--color-accent);
-    border-radius: var(--radius-pill);
+    border-radius: 12px;
 }
 
 .service-title {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .service-text {
-    margin-top: 0.25rem;
-    font-size: 0.875rem;
+    margin-top: .25rem;
+    font-size: .875rem;
     color: var(--color-muted);
 }
 
-/* ---------- FAQ + boletín ---------- */
+/* ===== FAQ y boletín ===== */
 .faq {
     display: grid;
     gap: 3rem;
@@ -387,9 +399,9 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.125rem 0;
-    font-size: 0.9375rem;
-    font-weight: 500;
+    padding: 1.1rem 0;
+    font-size: .95rem;
+    font-weight: 600;
     cursor: pointer;
     list-style: none;
 }
@@ -409,7 +421,7 @@ main {
     line-height: 1;
     color: var(--color-on-accent);
     background: var(--color-accent);
-    border-radius: var(--radius-pill);
+    border-radius: 8px;
 }
 
 .faq-item[open] summary::after {
@@ -421,22 +433,22 @@ main {
 }
 
 .faq-item p {
-    padding-bottom: 1.125rem;
-    font-size: 0.875rem;
+    padding-bottom: 1.1rem;
+    font-size: .875rem;
     color: var(--color-muted);
 }
 
 .newsletter-title {
     font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
+    font-weight: 700;
+    margin-bottom: .75rem;
 }
 
 .newsletter .signup-form {
     margin: 1.5rem 0 0;
 }
 
-/* ---------- Testimonios (carrusel sin JS) ---------- */
+/* ===== Testimonios (carrusel sin JS) ===== */
 .testimonials {
     padding-block: var(--space-section);
 }
@@ -454,7 +466,7 @@ main {
 
 .carousel-dots {
     display: flex;
-    gap: 0.75rem;
+    gap: .6rem;
 }
 
 .dot {
@@ -462,11 +474,12 @@ main {
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    font-size: 0.875rem;
+    font-size: .875rem;
     font-weight: 600;
     color: var(--color-text);
     background: var(--color-surface);
-    border-radius: var(--radius-pill);
+    border-radius: 12px;
+    transition: background .2s;
 }
 
 .dot:hover {
@@ -497,8 +510,8 @@ main {
 .testimonial-author {
     display: flex;
     align-items: center;
-    gap: 0.875rem;
-    margin-bottom: 1.25rem;
+    gap: .85rem;
+    margin-bottom: 1.2rem;
 }
 
 .avatar {
@@ -515,22 +528,91 @@ main {
 }
 
 .author-name {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .author-role {
-    font-size: 0.8125rem;
-    opacity: 0.8;
+    font-size: .8rem;
+    opacity: .75;
 }
 
 .testimonial-quote p {
-    font-size: 0.9375rem;
+    font-size: .95rem;
     line-height: 1.6;
 }
 
-/* ---------- Footer ---------- */
+/* ===== Precios (Bootstrap solo CSS) =====
+   Lo de Bootstrap lo adapto únicamente dentro de #pricing.
+   Las variables de .card, .btn y .list-group se declaran en esas
+   clases, así que toca pisarlas con "#pricing .clase". */
+.pricing {
+    padding-block: var(--space-section);
+}
+
+#pricing {
+    --bs-body-bg: var(--color-bg);
+    --bs-body-color: var(--color-text);
+    --bs-body-font-family: var(--font-main);
+    --bs-secondary-color: var(--color-muted);
+    font-family: var(--bs-body-font-family);
+    color: var(--bs-body-color);
+}
+
+#pricing .card {
+    --bs-card-bg: var(--color-surface);
+    --bs-card-color: var(--color-text);
+    --bs-card-border-color: transparent;
+    --bs-card-border-radius: var(--radius-card);
+    --bs-card-inner-border-radius: calc(var(--radius-card) - 1px);
+}
+
+#pricing .plan-featured {
+    --bs-card-border-color: var(--color-accent);
+    --bs-card-border-width: 2px;
+}
+
+#pricing .badge {
+    --bs-badge-color: var(--color-on-accent);
+    background-color: var(--color-accent);
+}
+
+#pricing .list-group {
+    --bs-list-group-bg: transparent;
+    --bs-list-group-color: var(--color-text);
+    --bs-list-group-border-color: rgba(148, 160, 178, .2);
+}
+
+#pricing .benefit-icon {
+    color: var(--color-accent);
+}
+
+#pricing .btn {
+    --bs-btn-font-family: var(--font-main);
+    --bs-btn-color: var(--color-accent);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--color-accent);
+    --bs-btn-hover-color: var(--color-on-accent);
+    --bs-btn-hover-bg: var(--color-accent);
+    --bs-btn-hover-border-color: var(--color-accent);
+    --bs-btn-active-color: var(--color-on-accent);
+    --bs-btn-active-bg: var(--color-accent);
+    --bs-btn-active-border-color: var(--color-accent);
+    --bs-btn-focus-shadow-rgb: 124, 240, 200;
+}
+
+#pricing .plan-featured .btn {
+    --bs-btn-color: var(--color-on-accent);
+    --bs-btn-bg: var(--color-accent);
+    --bs-btn-hover-color: var(--color-accent);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-color: var(--color-accent);
+    --bs-btn-active-bg: transparent;
+}
+
+/* ===== Footer ===== */
 .site-footer {
     background: var(--color-footer);
+    border-top: 1px solid var(--color-surface);
     padding-block: 2rem;
 }
 
@@ -541,37 +623,35 @@ main {
 }
 
 .copyright {
-    font-size: 0.8125rem;
+    font-size: .8rem;
     color: var(--color-muted);
 }
 
 .footer-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+    gap: .5rem 1.5rem;
 }
 
 .footer-links a {
-    font-size: 0.8125rem;
+    font-size: .8rem;
 }
 
 .footer-links a:hover {
     color: var(--color-accent);
 }
 
-/* ==========================================================
-   Escritorio: 913px
-   ========================================================== */
+/* ===== Escritorio (913px en adelante) ===== */
 @media (min-width: 913px) {
     :root {
-        --space-section: 6rem;
+        --space-section: 5.5rem;
     }
 
-    .container {
+    .page-container {
         padding-inline: 2rem;
     }
 
-    /* Menú horizontal */
+    /* menú horizontal */
     .menu-toggle,
     .menu-button {
         display: none;
@@ -591,18 +671,17 @@ main {
     }
 
     .nav-list a {
-        padding: 0.5rem 0;
-        font-size: 0.875rem;
+        padding: .5rem 0;
+        font-size: .875rem;
     }
 
-    /* Hero */
     .hero {
-        padding-block: 6rem var(--space-section);
+        padding-block: 5.5rem var(--space-section);
     }
 
     .hero-title {
-        font-size: 3.5rem;
-        max-width: 20ch;
+        font-size: 3.4rem;
+        max-width: 19ch;
     }
 
     .hero-text {
@@ -610,31 +689,27 @@ main {
     }
 
     .section-title {
-        font-size: 2.25rem;
+        font-size: 2.2rem;
     }
 
-    /* Nosotros */
     .about {
         grid-template-columns: 1fr 1fr;
         align-items: center;
         gap: 4rem;
     }
 
-    /* Servicios */
     .services {
         grid-template-columns: 1fr 1fr;
         align-items: start;
         gap: 4rem;
     }
 
-    /* FAQ + boletín */
     .faq {
         grid-template-columns: 1fr 1fr;
         align-items: start;
         gap: 4rem;
     }
 
-    /* Testimonios */
     .testimonials-header {
         flex-direction: row;
         align-items: flex-end;
@@ -645,7 +720,6 @@ main {
         flex: 0 0 40%;
     }
 
-    /* Footer */
     .footer-inner {
         flex-direction: row;
         align-items: center;
