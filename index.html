@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Valhalla | Software quality and security audits</title>
+    <meta name="description"
+        content="We audit your code, detect risks before they reach production and help you launch reliable software.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+
+    <header id="home" class="site-header">
+        <div class="header-inner container">
+            <a class="brand" href="#home">Valhalla</a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open or close the menu">
+            <label for="menu-toggle" class="menu-button" aria-hidden="true">
+                <span class="menu-icon"></span>
+            </label>
+
+            <nav class="main-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <section class="hero container" aria-labelledby="hero-title">
+            <h1 id="hero-title" class="hero-title">
+                <span class="highlight">Smarter Solutions To Grow</span>
+                Your Business Online
+            </h1>
+            <p class="hero-text">We audit your code, detect risks before they reach production and help you launch
+                reliable software.</p>
+
+            <form class="signup-form" method="get">
+                <label for="hero-email" class="visually-hidden">Email address</label>
+                <input id="hero-email" class="signup-input" type="email" name="email" placeholder="example@gmail.com"
+                    autocomplete="email" required>
+                <button class="btn-primary" type="submit">Subscribe</button>
+            </form>
+        </section>
+
+        <section id="about" class="about container" aria-labelledby="about-title">
+            <div class="about-content">
+                <p class="tag">About Us</p>
+                <h2 id="about-title" class="section-title">The Best Place To Audit Your Software</h2>
+                <p class="section-text">We combine human reviews and automated tools to find bugs, vulnerabilities and
+                    technical debt. We deliver a clear report with priorities and concrete steps to fix them.</p>
+                <a class="btn-primary" href="#services">Learn more <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="about-figure">
+                <img src="assets/img/avatar3.jpg" alt="Person programming in front of several monitors with code"
+                    width="600" height="480" loading="lazy">
+            </figure>
+        </section>
+
+        <section id="services" class="services container" aria-labelledby="services-title">
+            <div class="services-intro">
+                <p class="tag">How it works</p>
+                <h2 id="services-title" class="section-title">We Support Teams All Over The World</h2>
+                <p class="section-text">Startups, agencies and IT departments trust us to keep their software healthy
+                    while they grow.</p>
+            </div>
+
+            <ul class="services-list">
+                <li class="service-item">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="service-title">Publishing</h3>
+                        <p class="service-text">Plan, review and publish every release with automated quality checks.
+                        </p>
+                    </div>
+                </li>
+                <li class="service-item">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                            <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="service-title">Analytics</h3>
+                        <p class="service-text">Measure your application's performance and get easy-to-understand
+                            reports.</p>
+                    </div>
+                </li>
+                <li class="service-item">
+                    <span class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="service-title">Engagement</h3>
+                        <p class="service-text">A dedicated auditor answers your questions and reviews every finding
+                            with you.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="faq" class="faq container" aria-labelledby="faq-title">
+            <h2 class="visually-hidden">Frequently asked questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>How do I sign up for the service?</summary>
+                    <p>Leave us your email and an advisor will contact you within 24 hours.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What should I prepare before getting started?</summary>
+                    <p>Read access to your repository and a short description of your product.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Does my company need its own technical team?</summary>
+                    <p>No. Our report is designed so that anyone in the business can understand the priorities.</p>
+                </details>
+            </div>
+
+            <div class="newsletter">
+                <h3 id="faq-title" class="newsletter-title">How We Can Help You?</h3>
+                <p class="section-text">Subscribe to our newsletter and receive news about security and best
+                    practices.</p>
+                <form class="signup-form" method="get">
+                    <label for="newsletter-email" class="visually-hidden">Email address</label>
+                    <input id="newsletter-email" class="signup-input" type="email" name="email"
+                        placeholder="example@gmail.com" autocomplete="email" required>
+                    <button class="btn-primary" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials container" aria-labelledby="testimonials-title">
+            <div class="testimonials-header">
+                <div>
+                    <p class="tag">Testimonials</p>
+                    <h2 id="testimonials-title" class="section-title">What Our Clients Say About Us</h2>
+                </div>
+                <nav class="carousel-dots" aria-label="Testimonials">
+                    <a class="dot" href="#testimonial-1" aria-label="Go to testimonial 1">1</a>
+                    <a class="dot" href="#testimonial-2" aria-label="Go to testimonial 2">2</a>
+                    <a class="dot" href="#testimonial-3" aria-label="Go to testimonial 3">3</a>
+                </nav>
+            </div>
+
+            <div class="carousel-track">
+                <article id="testimonial-1" class="testimonial-card is-featured">
+                    <figure class="testimonial">
+                        <div class="testimonial-author">
+                            <img class="avatar" src="assets/img/avatar1.jpg" alt="" width="48" height="48"
+                                loading="lazy">
+                            <figcaption>
+                                <strong class="author-name">Amelia Ortiz</strong>
+                                <span class="author-role">General Manager</span>
+                            </figcaption>
+                        </div>
+                        <blockquote class="testimonial-quote">
+                            <p>They found in one week problems we had gone months without seeing. The report was
+                                crystal clear.</p>
+                        </blockquote>
+                    </figure>
+                </article>
+
+                <article id="testimonial-2" class="testimonial-card">
+                    <figure class="testimonial">
+                        <div class="testimonial-author">
+                            <img class="avatar" src="assets/img/avatar4.jpg" alt="" width="48" height="48"
+                                loading="lazy">
+                            <figcaption>
+                                <strong class="author-name">Jacobo Restrepo</strong>
+                                <span class="author-role">CTO</span>
+                            </figcaption>
+                        </div>
+                        <blockquote class="testimonial-quote">
+                            <p>Their review helped us launch the new version without incidents. Now we audit every
+                                quarter.</p>
+                        </blockquote>
+                    </figure>
+                </article>
+
+                <article id="testimonial-3" class="testimonial-card">
+                    <figure class="testimonial">
+                        <div class="testimonial-author">
+                            <img class="avatar" src="assets/img/avatar2.jpg" alt="" width="48" height="48"
+                                loading="lazy">
+                            <figcaption>
+                                <strong class="author-name">Mariana Quintero</strong>
+                                <span class="author-role">Product Lead</span>
+                            </figcaption>
+                        </div>
+                        <blockquote class="testimonial-quote">
+                            <p>Finally, a technical report the whole team understands. The priorities were clear from
+                                day one.</p>
+                        </blockquote>
+                    </figure>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner container">
+            <p class="copyright">© 2026 Valhalla. All rights reserved.</p>
+            <nav aria-label="Footer">
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#home">Back to top <span aria-hidden="true">↑</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+</body>
+
+</html>
